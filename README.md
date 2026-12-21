@@ -41,6 +41,16 @@ The app is configured as a browser-only static single-page app. It has no server
 
 No hosting account or plan is created by this repository. A host's free-tier terms and limits can change; review them before deploying. Do not add a paid function, database, map key, or build add-on: Batch 1 does not need one.
 
+## GitHub Pages deployment
+
+The repository includes a GitHub Actions workflow that builds the static SPA and publishes `dist/client` to GitHub Pages. The Vite base path and TanStack Router base path are configured for the repository URL.
+
+To enable it once, open **Settings → Pages** in the GitHub repository and select **GitHub Actions** as the build and deployment source. Then push to `main` (or run the workflow manually from the Actions tab). The site URL will be:
+
+`https://vinaynaidu34-coder.github.io/world-is-a-classroom/`
+
+The workflow uses Bun and GitHub's Pages actions; it does not require a paid hosting service. The first deployment is not considered live until the Actions run succeeds and the URL loads. GitHub Pages is static hosting: this app's Batch 1 browser-local data stays in each browser and does not sync between devices.
+
 ## Back up and restore
 
 1. Open **Settings → Download JSON backup** and store the file somewhere trusted.
